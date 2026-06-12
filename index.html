@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Particle Spark - Hand Particles</title>
+    <link rel="stylesheet" href="styles.css?v=20260612b" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <canvas id="scene" aria-label="3D particle system"></canvas>
+
+      <section class="control-panel" aria-label="Particle controls">
+        <button id="panelToggle" class="panel-toggle" type="button" title="隐藏面板" aria-label="隐藏面板">
+          <span aria-hidden="true"></span>
+        </button>
+
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Particle Spark</p>
+            <h1>Hand Field</h1>
+          </div>
+          <button id="cameraToggle" class="icon-button primary" type="button" title="启用摄像头">
+            <span class="camera-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="status-strip" data-state="idle">
+          <span id="trackingDot" class="status-dot"></span>
+          <span id="trackingStatus">等待摄像头</span>
+        </div>
+
+        <div class="metric-grid">
+          <div>
+            <span>手势</span>
+            <strong id="gestureLabel">Manual</strong>
+          </div>
+          <div>
+            <span>开合值</span>
+            <strong id="opennessValue">0.50</strong>
+          </div>
+        </div>
+
+        <div class="segmented" role="group" aria-label="input source">
+          <button class="segment active" type="button" data-source="camera">Camera</button>
+          <button class="segment" type="button" data-source="manual">Manual</button>
+        </div>
+
+        <label class="control-row">
+          <span>手势灵敏度</span>
+          <input id="sensitivity" type="range" min="0.6" max="1.8" step="0.01" value="1.05" />
+        </label>
+
+        <label class="control-row">
+          <span>平滑</span>
+          <input id="smoothing" type="range" min="0.02" max="0.25" step="0.01" value="0.09" />
+        </label>
+
+        <label class="control-row manual-only">
+          <span>手动开合</span>
+          <input id="manualOpenness" type="range" min="0" max="1" step="0.01" value="0.5" />
+        </label>
+
+        <div class="option-group" aria-label="particle form">
+          <button class="option active" type="button" data-shape="nebula">Nebula</button>
+          <button class="option" type="button" data-shape="shell">Shell</button>
+          <button class="option" type="button" data-shape="spiral">Spiral</button>
+          <button class="option" type="button" data-shape="heart">Heart</button>
+          <button class="option" type="button" data-shape="hexagram">Hexagram</button>
+          <button class="option" type="button" data-shape="cross">Cross</button>
+        </div>
+
+        <div class="option-group" aria-label="palette">
+          <button class="swatch active" type="button" data-palette="aurora" title="Aurora"></button>
+          <button class="swatch" type="button" data-palette="ember" title="Ember"></button>
+          <button class="swatch" type="button" data-palette="mono" title="Mono"></button>
+        </div>
+      </section>
+
+      <video id="cameraFeed" playsinline muted></video>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="main.js?v=20260612f"></script>
+  </body>
+</html>

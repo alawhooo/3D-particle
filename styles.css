@@ -1,0 +1,386 @@
+:root {
+  color-scheme: dark;
+  --bg: #06070a;
+  --panel: rgba(13, 16, 22, 0.82);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --text: #f4f7fb;
+  --muted: #9ca8b8;
+  --accent: #39d7be;
+  --accent-2: #ffbf5a;
+  --danger: #ff5d73;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 24% 22%, rgba(57, 215, 190, 0.16), transparent 34%),
+    radial-gradient(circle at 78% 68%, rgba(255, 191, 90, 0.13), transparent 30%),
+    #06070a;
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.control-panel {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 4;
+  width: min(360px, calc(100vw - 48px));
+  padding: 18px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 18px 52px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+  transition:
+    width 180ms ease,
+    height 180ms ease,
+    padding 180ms ease,
+    background 180ms ease;
+}
+
+.control-panel.is-collapsed {
+  width: 52px;
+  min-width: 52px;
+  max-width: 52px;
+  height: 52px;
+  padding: 4px;
+  overflow: hidden;
+}
+
+.control-panel.is-collapsed > *:not(.panel-toggle) {
+  display: none;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.panel-toggle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+}
+
+.control-panel.is-collapsed .panel-toggle {
+  top: 8px;
+  right: 8px;
+  background: var(--accent);
+  color: #06100e;
+}
+
+.panel-toggle span,
+.panel-toggle span::before,
+.panel-toggle span::after {
+  width: 14px;
+  height: 2px;
+  display: block;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.panel-toggle span {
+  position: relative;
+}
+
+.panel-toggle span::before,
+.panel-toggle span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.panel-toggle span::before {
+  top: -5px;
+}
+
+.panel-toggle span::after {
+  top: 5px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: #06100e;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.icon-button.primary {
+  background: var(--accent);
+}
+
+.camera-icon {
+  width: 20px;
+  height: 15px;
+  position: relative;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+}
+
+.camera-icon::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  inset: 2px auto auto 4px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.camera-icon::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: -8px;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 7px solid currentColor;
+}
+
+.status-strip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  margin: 18px 0 12px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.9rem;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.status-strip[data-state="tracking"] .status-dot {
+  background: var(--accent);
+  box-shadow: 0 0 16px var(--accent);
+}
+
+.status-strip[data-state="error"] .status-dot {
+  background: var(--danger);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.metric-grid > div {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.metric-grid span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.metric-grid strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+}
+
+.segmented,
+.option-group {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.segmented {
+  grid-template-columns: 1fr 1fr;
+}
+
+.option-group {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.segment,
+.option,
+.swatch {
+  min-height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 8px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+.option {
+  padding: 0 6px;
+  font-size: 0.86rem;
+}
+
+.segment.active,
+.option.active {
+  border-color: rgba(57, 215, 190, 0.82);
+  background: rgba(57, 215, 190, 0.18);
+}
+
+.control-row {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.swatch {
+  position: relative;
+  min-height: 34px;
+}
+
+.swatch[data-palette="aurora"] {
+  background: linear-gradient(90deg, #39d7be, #7c8cff, #f4f7fb);
+}
+
+.swatch[data-palette="ember"] {
+  background: linear-gradient(90deg, #ffbf5a, #ff5d73, #f4f7fb);
+}
+
+.swatch[data-palette="mono"] {
+  background: linear-gradient(90deg, #d7f9ff, #78919a, #f4f7fb);
+}
+
+.swatch.active::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 2px solid rgba(6, 7, 10, 0.88);
+  border-radius: 5px;
+}
+
+#cameraFeed {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 3;
+  width: min(220px, 34vw);
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0.82;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body[data-source="camera"] .manual-only {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    min-height: 680px;
+  }
+
+  .control-panel {
+    top: 12px;
+    left: 12px;
+    width: calc(100vw - 24px);
+    padding: 14px;
+  }
+
+  #cameraFeed {
+    width: 136px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
